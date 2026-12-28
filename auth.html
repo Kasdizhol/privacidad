@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUMO — Redirigiendo</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FAF8F4;
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 360px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E5DFD5;
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      margin: 0 0 10px;
+    }
+    p {
+      font-size: 14px;
+      color: #64748B;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+    a {
+      display: inline-block;
+      background: #0F172A;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Listo</h1>
+    <p>Tu solicitud fue verificada. Serás redirigido a GUMO en unos segundos...</p>
+    <a id="btn-abrir" href="gumo://auth">Abrir GUMO</a>
+  </div>
+
+  <script>
+    // Conserva el #access_token=... o ?code=... que envía Supabase
+    const params = window.location.search + window.location.hash;
+    const deepLink = "gumo://auth" + params;
+    document.getElementById("btn-abrir").href = deepLink;
+
+    setTimeout(() => {
+      window.location.href = deepLink;
+    }, 1200);
+  </script>
+</body>
+</html>
